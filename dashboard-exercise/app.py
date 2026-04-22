@@ -91,11 +91,7 @@ def roomed(enc_id):
 
     # TODO (STUDENT): Remove the encounter with id == enc_id
     # Hint: list comprehension
-
-    for e in queue():
-        if e['id'] == enc_id:
-            queue.remove(e)
-            break
+    queue = [e for e in queue if e['id'] != enc_id]
     
     return redirect(url_for('dashboard'))
 
@@ -118,6 +114,7 @@ def add_patient():
      
 
     # TODO (STUDENT): Append to queue
+    queue.append(new_encounter)
     
 
     return redirect(url_for('dashboard'))
